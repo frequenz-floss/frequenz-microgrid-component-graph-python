@@ -37,7 +37,9 @@ jobs:
           - ubuntu-24.04-arm
           - windows-latest
           - macos-15-intel
-          - macos-15
+          # TODO: Add `macos-15` (arm64) back when GitHub's runners for it are
+          # reliable again, see:
+          # https://github.com/frequenz-floss/frequenz-microgrid-component-graph-python/issues/133
         python:
           - "3.11"
           - "3.12"
@@ -145,6 +147,11 @@ jobs:
           architecture: ${{ matrix.platform.target }}
       - name: Build wheels
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        env:
+          # Cargo's build-dir layout puts intermediate artifacts in paths that
+          # go over the 260 character limit of `link.exe` when nested inside
+          # this repo's checkout, so use a short build-dir instead.
+          CARGO_BUILD_BUILD_DIR: ${{ runner.temp }}\cb
         with:
           target: ${{ matrix.platform.target }}
           args: --release --out dist --find-interpreter
