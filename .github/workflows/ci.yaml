@@ -37,7 +37,9 @@ jobs:
           - ubuntu-24.04-arm
           - windows-latest
           - macos-15-intel
-          - macos-15
+          # TODO: Add `macos-15` (arm64) back when GitHub's runners for it are
+          # reliable again, see:
+          # https://github.com/frequenz-floss/frequenz-microgrid-component-graph-python/issues/133
         python:
           - "3.11"
           - "3.12"
